@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Reflection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2> Daily Reflection</h2>
+
+    {% if step == "start" %}
+        <form method="POST">
+            <p>How would you describe today?</p>
+            <button name="answer" value="Tough">Tough</button>
+            <button name="answer" value="Productive">Productive</button>
+            <button name="answer" value="Mixed">Mixed</button>
+            <button name="answer" value="Frustrating">Frustrating</button>
+        </form>
+
+    {% elif step == "agency_high" %}
+        <form method="POST">
+            <p>What made things go well?</p>
+            <button name="answer">I prepared well</button>
+            <button name="answer">The team came through</button>
+            <button name="answer">I got lucky</button>
+            <button name="answer">I adapted on the fly</button>
+        </form>
+
+    {% elif step == "agency_low" %}
+        <form method="POST">
+            <p>What was your instinct?</p>
+            <button name="answer">Figure out what I could control</button>
+            <button name="answer">Wait for someone to step in</button>
+            <button name="answer">Push through alone</button>
+            <button name="answer">Feel stuck</button>
+        </form>
+
+    {% elif step == "reflection_high" %}
+        <p> You stayed in control. That’s strong agency.</p>
+        <form method="POST">
+            <button>Continue</button>
+        </form>
+
+    {% elif step == "reflection_low" %}
+        <p> Tough day, but you still made choices.</p>
+        <form method="POST">
+            <button>Continue</button>
+        </form>
+
+    {% elif step == "contribution" %}
+        <form method="POST">
+            <p>Were you giving or expecting?</p>
+            <button name="answer">I helped someone</button>
+            <button name="answer">I taught someone something</button>
+            <button name="answer">I needed support</button>
+            <button name="answer">I felt overlooked</button>
+        </form>
+
+    {% elif step == "summary" %}
+        <h3> Summary</h3>
+        <p>
+            You leaned <b>{{ data.axis1 }}</b> on agency and 
+            <b>{{ data.axis2 }}</b> on contribution.
+        </p>
+
+        <a href="/reset">Start Again</a>
+    {% endif %}
+</div>
+
+</body>
+</html>
